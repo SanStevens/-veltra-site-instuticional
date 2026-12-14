@@ -29,3 +29,25 @@ test('mobile e movimento reduzido',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  await page.screenshot({path:'test-results/mobile.png',fullPage:true,animations:'disabled'});
 });
+test('largura real do simulador e navegação lateral',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/');
+ const workspace=page.locator('.workspace');
+ const sidebar=page.locator('.workspace aside');
+ await expect(sidebar).toBeVisible();
+ await expect(sidebar.locator('button:not(.drawer-close)')).toHaveCount(18);
+ const desktop=(await workspace.boundingBox())!.width;
+ await page.getByRole('button',{name:'Mobile',exact:true}).click();
+ await expect.poll(async()=>Math.round((await workspace.boundingBox())!.width)).toBe(390);
+ expect(desktop).toBeGreaterThan(390);
+ await expect(sidebar).toBeHidden();
+ await page.getByRole('button',{name:'Abrir menu lateral'}).click();
+ await expect(sidebar).toBeVisible();
+ await sidebar.getByRole('button',{name:'Documentos médicos',exact:true}).click();
+ await expect(page.locator('.worktitle h2')).toHaveText('Documentos médicos');
+ await expect(sidebar).toBeHidden();
+ await page.screenshot({path:'test-results/simulador-mobile.png',fullPage:true,animations:'disabled'});
+ await page.getByRole('button',{name:'Desktop',exact:true}).click();
+ await expect.poll(async()=>Math.round((await workspace.boundingBox())!.width)).toBe(Math.round(desktop));
+ await expect(sidebar).toBeVisible();
+});
