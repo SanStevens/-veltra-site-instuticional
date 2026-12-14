@@ -1,8 +1,8 @@
-# Veltra — Product Experience 3.2
+# Veltra — Product Experience 4.0
 
-![Apresentação Veltra 3.2 e workspace demonstrativo](docs/visual/hero.svg)
+![Apresentação Veltra 4.0 e workspace demonstrativo](docs/visual/hero.svg)
 
-![Versão 3.2](https://img.shields.io/badge/Veltra-3.2-5A636E) ![React](https://img.shields.io/badge/React-TypeScript-343d47)
+![Versão 4.0](https://img.shields.io/badge/Veltra-4.0-5A636E) ![React](https://img.shields.io/badge/React-TypeScript-343d47)
 
 Site institucional independente. Toda a sua clínica. Uma única experiência.
 
@@ -15,7 +15,7 @@ Base original Gelo e Cinza: #5A636E, #9AA7B4, #EEF1F4. Temas adicionais: Verde V
 
 ![Quatro temas originais do Veltra](docs/visual/palette.svg)
 
-As ilustrações são vetoriais e conceituais, com dados fictícios; não são capturas oficiais do produto.
+As ilustrações são vetoriais e conceituais, com dados fictícios; não são capturas oficiais do produto. As capturas reais da landing são geradas pelos testes e disponibilizadas no artefato visual-test-results de cada execução.
 
 ## Ecossistema de módulos
 
@@ -35,7 +35,11 @@ As ilustrações são vetoriais e conceituais, com dados fictícios; não são c
 - Nenhum valor financeiro em painéis públicos; módulo financeiro descrito sem valores.
 - Dados fictícios, sem conexão ao backend clínico.
 
-## Acabamento visual 3.2
+## Sandbox interativo 4.0
+
+Cada área apresenta registros fictícios pesquisáveis, contadores, inclusão de exemplos e ações locais de revisão. Fila e indicadores possuem interfaces próprias. Os cards permitem testar uma ação e abrir a área correspondente. Não são operações clínicas reais; os estados são locais e podem reiniciar ao trocar de módulo.
+
+## Acabamento visual 4.0
 
 Glassmorphism, spotlight por cursor, entrada progressiva por scroll, indicador pulsante, troca animada de senhas e microinterações. Implementações próprias inspiradas nas referências, não réplicas licenciadas. Movimento reduzido respeitado.
 
@@ -47,6 +51,8 @@ src/
   style.css
   experience.css
   workspace.css
+  product.css
+  live.tsx
  tests/experience.spec.ts
  playwright.config.ts
 index.html
@@ -56,7 +62,7 @@ vite.config.ts
 .github/workflows/pages.yml
 docs/visual/
 ```
-React, TypeScript, Vite, Motion, Lucide e CSS próprio. Assets da versão 2 permanecem como histórico e não são carregados.
+React 19, TypeScript, Vite, Tailwind CSS 4, Motion, Lucide e CSS próprio. Assets da versão 2 permanecem como histórico e não são carregados.
 
 ## Executar
 ```bash
@@ -65,10 +71,10 @@ npm run dev
 npm run build
 npm run preview
 ```
-Node 22 recomendado. A execução [18](https://github.com/SanStevens/-veltra-site-instuticional/actions/runs/49358492493) confirmou compilação, testes Chromium e publicação do workspace 3.2. Teste adicional verifica largura de 390 px, 18 opções laterais e retorno ao desktop.
+Node 22 recomendado. Na execução 28, o build 4.0 passou e dois de três testes passaram; o terceiro encontrou dois botões com o mesmo nome. O seletor foi restringido ao workspace, e um teste adicional cobre filtros, revisão, inclusão e miniaturas. Consulte Actions para o resultado da revisão.
 
 ## Publicar
-Settings → Pages → Source: GitHub Actions. O workflow configura Pages, compila, executa testes Chromium, guarda capturas como artefatos e publica dist a cada push na main. A publicação da execução 18 foi confirmada.
+Settings → Pages → Source: GitHub Actions. O workflow configura Pages, compila, executa testes Chromium, guarda capturas como artefatos e publica dist a cada push na main. A execução 18 publicou a versão 3.2; a publicação 4.0 depende da aprovação dos testes atualizados.
 
 ## Referências
 [AffectUI](https://affectui.com), [HorizonX](https://horizonx.so), [One Design](https://one.design), [Libraries.dev](https://libraries.dev), [Board UI](https://boardui.com), [Inspora](https://inspora.design), [App Llama](https://appllama.io). Inspiração, sem dependência de componentes proprietários.
