@@ -3,7 +3,7 @@ test('workspace, temas, filtros e animações',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'Toda a sua clínica. Uma única experiência.'})).toBeVisible();
  await expect(page.locator('.showcase')).toHaveCSS('border-radius','26px');
- await page.getByRole('button',{name:'Chamar próximo'}).click();
+ await page.locator('.workspace').getByRole('button',{name:'Chamar próximo'}).click();
  await expect(page.locator('.ticket')).toHaveText('A-025');
  await page.getByRole('button',{name:'Indicadores',exact:true}).click();
  await expect(page.locator('.metrics')).toBeVisible();
@@ -50,4 +50,24 @@ test('largura real do simulador e navegação lateral',async({page})=>{
  await page.getByRole('button',{name:'Desktop',exact:true}).click();
  await expect.poll(async()=>Math.round((await workspace.boundingBox())!.width)).toBe(Math.round(desktop));
  await expect(sidebar).toBeVisible();
+});
+
+test('sandbox funcional e miniaturas',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/');
+ const workspace=page.locator('.workspace');
+ await workspace.getByRole('button',{name:'Agenda',exact:true}).click();
+ await workspace.getByRole('textbox',{name:'Filtrar registros'}).fill('Paciente B');
+ await expect(workspace.locator('.live-row')).toHaveCount(1);
+ await workspace.getByRole('button',{name:'Confirmar',exact:true}).click();
+ await expect(workspace.locator('.live-row')).toContainText('Revisado');
+ await workspace.getByRole('textbox',{name:'Filtrar registros'}).clear();
+ await workspace.getByRole('button',{name:'Novo exemplo'}).click();
+ await expect(workspace.locator('.live-row')).toHaveCount(4);
+ const card=page.locator('.module').filter({has:page.getByRole('heading',{name:'Filas e chamadas',exact:true})});
+ await card.getByRole('button',{name:'Chamar próximo'}).click();
+ await expect(card.locator('.preview-ticket')).toHaveText('A-025');
+ await card.getByRole('button',{name:'Abrir módulo'}).click();
+ await expect(workspace.locator('.ticket')).toBeVisible();
+ await workspace.screenshot({path:'test-results/workspace-4.png',animations:'disabled'});
 });
