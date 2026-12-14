@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+test('workspace, temas, filtros e animações',async({page})=>{
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:'Toda a sua clínica. Uma única experiência.'})).toBeVisible();
+ await expect(page.locator('.showcase')).toHaveCSS('border-radius','26px');
+ await page.getByRole('button',{name:'Chamar próximo'}).click();
+ await expect(page.locator('.ticket')).toHaveText('A-025');
+ await page.getByRole('button',{name:'Indicadores',exact:true}).click();
+ await expect(page.locator('.metrics')).toBeVisible();
+ await page.getByRole('button',{name:'Azul Clínico'}).click();
+ await expect(page.locator('.site')).toHaveCSS('--primary','#1769D6');
+ await page.getByRole('button',{name:'Tema escuro'}).click();
+ await expect(page.locator('.site')).toHaveClass(/dark/);
+ await page.getByRole('textbox',{name:'Buscar módulo'}).fill('Prontuário');
+ await expect(page.locator('.module')).toHaveCount(1);
+ await page.locator('.module').scrollIntoViewIfNeeded();
+ await expect(page.locator('.module')).toHaveCSS('opacity','1');
+ await page.screenshot({path:'test-results/desktop.png',fullPage:true,animations:'disabled'});
+});
+test('mobile e movimento reduzido',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/');
+ await page.getByRole('button',{name:'Menu',exact:true}).click();
+ await expect(page.getByRole('navigation',{name:'Principal'})).toBeVisible();
+ await page.getByRole('button',{name:'Menu',exact:true}).click();
+ await page.getByRole('button',{name:'Mobile',exact:true}).click();
+ await expect(page.locator('.workspace')).toHaveClass(/compact/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.screenshot({path:'test-results/mobile.png',fullPage:true,animations:'disabled'});
+});
