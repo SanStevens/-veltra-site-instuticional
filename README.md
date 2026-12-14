@@ -1,13 +1,25 @@
 # Veltra — Product Experience 3.0
 
+![Apresentação Veltra 3.0 e workspace demonstrativo](docs/visual/hero.svg)
+
+![Versão 3.0](https://img.shields.io/badge/Veltra-3.0-5A636E) ![React](https://img.shields.io/badge/React-TypeScript-343d47)
+
 Site institucional independente. Toda a sua clínica. Uma única experiência.
 
 ## Identidade visual
 Base original Gelo e Cinza: #5A636E, #9AA7B4, #EEF1F4. Temas adicionais: Verde Vital, Azul Clínico e Violeta Cuidado. Superfícies claras e escuras com texto explícito e controles de contraste. Meta WCAG AA, ainda não auditada.
 
-![Jornada conceitual](docs/visual/journey.svg)
+![Quatro temas originais do Veltra](docs/visual/palette.svg)
 
-A ilustração acima é conceitual, da versão anterior, não captura do produto. Os arquivos hero.svg e palette.svg anteriores permanecem como histórico.
+As ilustrações são vetoriais e conceituais, com dados fictícios; não são capturas oficiais do produto.
+
+## Ecossistema de módulos
+
+![Mapa das 18 áreas do Veltra](docs/visual/ecosystem.svg)
+
+## Jornada clínica
+
+![Fluxo da recepção à gestão](docs/visual/journey.svg)
 
 ## Experiência
 - Workspace interativo com fila, agenda, recepção, triagem, prontuário, exames e indicadores operacionais.
