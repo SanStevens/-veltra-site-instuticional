@@ -1,8 +1,8 @@
-# Veltra — Product Experience 3.0
+# Veltra — Product Experience 3.1
 
-![Apresentação Veltra 3.0 e workspace demonstrativo](docs/visual/hero.svg)
+![Apresentação Veltra 3.1 e workspace demonstrativo](docs/visual/hero.svg)
 
-![Versão 3.0](https://img.shields.io/badge/Veltra-3.0-5A636E) ![React](https://img.shields.io/badge/React-TypeScript-343d47)
+![Versão 3.1](https://img.shields.io/badge/Veltra-3.1-5A636E) ![React](https://img.shields.io/badge/React-TypeScript-343d47)
 
 Site institucional independente. Toda a sua clínica. Uma única experiência.
 
@@ -29,12 +29,17 @@ As ilustrações são vetoriais e conceituais, com dados fictícios; não são c
 - Nenhum valor financeiro em painéis públicos; módulo financeiro descrito sem valores.
 - Dados fictícios, sem conexão ao backend clínico.
 
+## Acabamento visual 3.1
+
+Glassmorphism, spotlight por cursor, entrada progressiva por scroll, perspectiva do workspace, indicador pulsante, troca animada de senhas e microinterações. Implementações próprias inspiradas nas referências, não réplicas licenciadas. Movimento reduzido respeitado.
+
 ## Estrutura
 ```
 src/
   main.tsx
   data.ts
   style.css
+  experience.css
 index.html
 package.json
 tsconfig.json
@@ -51,16 +56,16 @@ npm run dev
 npm run build
 npm run preview
 ```
-Node 22 recomendado. Build e testes visuais ainda não verificados.
+Node 22 recomendado. A compilação da versão 3.1 foi confirmada na execução 12. Testes automatizados Chromium adicionados para desktop, mobile, temas, filtros e fila; resultados da nova execução ainda pendentes.
 
 ## Publicar
-Settings → Pages → Source: GitHub Actions. O workflow incluído compila e publica dist. Confirmar execução e URL no GitHub; publicação não presumida.
+Settings → Pages → Source: GitHub Actions. O workflow configura Pages, compila, executa testes Chromium e publica dist. A execução 12 falhou na publicação com HTTP 404; a configuração de Pages foi adicionada para tentar corrigir. Confirmar execução e URL no GitHub; publicação não presumida.
 
 ## Referências
 [AffectUI](https://affectui.com), [HorizonX](https://horizonx.so), [One Design](https://one.design), [Libraries.dev](https://libraries.dev), [Board UI](https://boardui.com), [Inspora](https://inspora.design), [App Llama](https://appllama.io). Inspiração, sem dependência de componentes proprietários.
 
 ## Validação pendente
-- Build, testes em navegadores, auditoria de contraste e acessibilidade.
+- Confirmar execução dos novos testes, publicação e auditoria de contraste e acessibilidade.
 - Capturas oficiais autorizadas, domínio e contato comercial.
 - Confirmação da maturidade de cada módulo e condições comerciais.
 
