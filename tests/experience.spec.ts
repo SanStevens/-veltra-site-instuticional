@@ -71,3 +71,20 @@ test('sandbox funcional e miniaturas',async({page})=>{
  await expect(workspace.locator('.ticket')).toBeVisible();
  await workspace.screenshot({path:'test-results/workspace-4.png',animations:'disabled'});
 });
+
+test('fluxos preenchíveis validam regras e persistem registros',async({page})=>{
+ await page.goto('/');
+ const workspace=page.locator('.workspace');
+ await workspace.getByRole('button',{name:'Recepção e cadastro',exact:true}).click();
+ await workspace.getByLabel('Nome completo').fill('Ana Ribeiro');
+ await workspace.getByLabel('CPF').fill('123');
+ await workspace.getByLabel('Data de nascimento').fill('1990-02-10');
+ await workspace.getByRole('button',{name:'Validar e salvar'}).click();
+ await expect(workspace.getByRole('status').filter({hasText:'CPF inválido'})).toBeVisible();
+ await workspace.getByLabel('CPF').fill('12345678901');
+ await workspace.getByRole('button',{name:'Validar e salvar'}).click();
+ await expect(workspace.getByRole('status').filter({hasText:'preservada neste navegador'})).toBeVisible();
+ await page.reload();
+ await page.locator('.workspace').getByRole('button',{name:'Recepção e cadastro',exact:true}).click();
+ await expect(page.locator('.workspace .live-row')).toHaveCount(4);
+});
