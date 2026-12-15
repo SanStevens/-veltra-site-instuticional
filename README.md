@@ -6,7 +6,7 @@
 
 O Veltra é apresentado neste repositório como um site institucional interativo para demonstração de uma plataforma de gestão clínica. A experiência combina narrativa de produto, mapa da operação, simulador de workspace, painel de chamadas em TV e formulários locais que reproduzem regras de negócio do sistema principal.
 
-**[Abrir a demonstração online](https://sanstevens.github.io/-veltra-site-instuticional/)** · **[Ver o workflow de publicação](https://github.com/SanStevens/-veltra-site-instuticional/actions)**
+**[Ver demonstração online](https://sanstevens.github.io/-veltra-site-instuticional/index.html)** · **[Ver o workflow de publicação](https://github.com/SanStevens/-veltra-site-instuticional/actions)**
 
 > O site usa somente dados fictícios. Ele não se conecta ao backend clínico, não armazena prontuários e não deve ser usado para atendimento real.
 
@@ -134,6 +134,10 @@ npx playwright test
 ```
 
 O workflow do GitHub instala Chromium com dependências do sistema, executa os testes, salva capturas em `visual-test-results` e só então publica o conteúdo de `dist/`. A validação local mais recente executou cinco cenários com sucesso.
+
+### Endereço público
+
+O endereço oficial da demonstração é `https://sanstevens.github.io/-veltra-site-instuticional/index.html`. O hífen no início do nome faz parte do repositório `-veltra-site-instuticional`. Se o navegador exibir uma versão antiga, atualize a página sem usar o cache ou abra o endereço em uma nova aba.
 
 ## Publicação
 
