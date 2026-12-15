@@ -7,6 +7,7 @@ import './style.css';
 import './experience.css';
 import './workspace.css';
 import './product.css';
+import './redesign.css';
 import {ModulePanel,FeaturePreview} from './live';
 const sidebar=[{title:'Operação do dia',icon:CalendarDays,items:['Filas e chamadas','Agenda','Recepção e cadastro']},{title:'Atendimento',icon:Stethoscope,items:['Triagem','Prontuário','Documentos médicos']},{title:'Exames',icon:FlaskConical,items:['Laboratório e imagem','Resultados']},{title:'Gestão',icon:Users,items:['Equipe e profissionais','Farmácia e estoque','Administração']},{title:'Dinheiro',icon:Wallet,items:['Financeiro','Convênios e autorizações','Fiscal']},{title:'Sistema',icon:Settings,items:['Indicadores','Comunicação','Configuração e controle','Segurança e integrações']}];
 const callHistory=[['A-024','Mariana Costa','Consultório 02','10:39'],['A-023','Rafael Mendes','Consultório 01','10:34'],['A-022','Camila Rocha','Consultório 03','10:28'],['A-021','João Almeida','Consultório 02','10:21']];
