@@ -68,7 +68,7 @@ A experiência inclui Gelo e Cinza, Verde Vital, Azul Clínico, Violeta Cuidado 
 
 ## Direção visual
 
-Os visuais deste README são SVGs autorais do projeto. Eles usam a linguagem visual do Veltra: superfícies claras, azul operacional, verde de confirmação, navy para navegação, bordas suaves, cartões densos e hierarquia típica de produtos SaaS B2B.
+Os visuais deste README são SVGs autorais do projeto. Eles usam a linguagem visual do Veltra: fundo cinza-azulado muito claro, sidebar branca arredondada, violeta Veltra para navegação ativa, verde para estados confirmados, coral para prioridades, bordas suaves, cartões brancos e hierarquia operacional inspirada nas telas reais do Veltra Gestão Clínica.
 
 Os arquivos visuais ficam em [`docs/visual/`](docs/visual/):
 
